@@ -104,6 +104,8 @@ window.addEventListener('load', () => {
     document.body.style.opacity = '1';
 });
 
+
+
 // Initialize page
 document.addEventListener('DOMContentLoaded', () => {
     // Add fade-in effect to body

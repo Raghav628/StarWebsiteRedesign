@@ -51,18 +51,23 @@ body {
     height: 70px;
 }
 
-.nav-logo h2 {
-    color: var(--primary-green);
-    font-size: 2rem;
-    font-weight: 700;
-    margin: 0;
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
-.nav-logo span {
+.logo-image {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.logo-text {
     color: var(--gray);
     font-size: 0.9rem;
-    display: block;
-    margin-top: -5px;
+    font-weight: 500;
 }
 
 .nav-menu {
@@ -118,7 +123,7 @@ body {
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 70px;
+    padding-top: 0;
 }
 
 .hero-container {
@@ -212,9 +217,11 @@ body {
     animation: pulse 2s infinite;
 }
 
-.rhythm-circle i {
-    font-size: 4rem;
-    color: var(--white);
+.rhythm-circle-logo {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
 @keyframes pulse {
@@ -299,6 +306,10 @@ body {
     color: var(--gray);
     font-weight: 500;
 }
+
+
+
+
 
 /* Arts Section */
 .arts {
@@ -442,6 +453,280 @@ body {
     min-height: 120px;
 }
 
+/* Performances Section */
+.performances-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+
+.performances-section.past-performances {
+    background: var(--light-gray);
+}
+
+.performances-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.performance-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.performance-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-green);
+}
+
+.performance-card.featured {
+    border-color: var(--primary-green);
+    box-shadow: 0 15px 40px rgba(46, 139, 87, 0.2);
+}
+
+.performance-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.performance-image i {
+    font-size: 4rem;
+    color: var(--white);
+    opacity: 0.9;
+}
+
+.performance-content {
+    padding: 2rem;
+    position: relative;
+}
+
+.performance-date {
+    position: absolute;
+    top: -30px;
+    right: 2rem;
+    background: var(--primary-green);
+    color: var(--white);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 80px;
+}
+
+.performance-date .day {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.performance-date .month {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.performance-content h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+}
+
+.performance-location {
+    color: var(--gray);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.performance-location i {
+    color: var(--primary-green);
+}
+
+.performance-description {
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.performance-details {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.performance-details span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.performance-details i {
+    color: var(--primary-green);
+}
+
+/* Past Performances */
+.past-performances-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.past-performance {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.past-performance:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.past-performance-image {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.past-performance-image i {
+    font-size: 2rem;
+    color: var(--white);
+}
+
+.past-performance-content h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+}
+
+.past-performance-content .performance-date {
+    color: var(--primary-green);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    position: static;
+    background: none;
+    padding: 0;
+    min-width: auto;
+}
+
+.past-performance-content .performance-description {
+    color: var(--gray);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.performance-stats {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.performance-stats span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+.performance-stats i {
+    color: var(--primary-green);
+}
+
+/* Booking Section */
+.booking-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+    color: var(--white);
+}
+
+.booking-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.booking-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--white);
+}
+
+.booking-content p {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.booking-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.booking-option {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.booking-option:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+.booking-option i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.booking-option h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.booking-option p {
+    font-size: 1rem;
+    opacity: 0.8;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
 /* Footer */
 .footer {
     background: var(--black);
@@ -521,6 +806,15 @@ body {
         display: flex;
     }
 
+    .logo-image {
+        width: 40px;
+        height: 40px;
+    }
+
+
+
+
+
     .nav-menu {
         position: fixed;
         left: -100%;
@@ -579,8 +873,9 @@ body {
         height: 200px;
     }
 
-    .rhythm-circle i {
-        font-size: 3rem;
+    .rhythm-circle-logo {
+        width: 75%;
+        height: 75%;
     }
 }
 
@@ -588,6 +883,15 @@ body {
     .hero-title {
         font-size: 2rem;
     }
+
+    .logo-image {
+        width: 35px;
+        height: 35px;
+    }
+
+
+
+
 
     .hero-subtitle {
         font-size: 1.2rem;
@@ -609,4 +913,23 @@ body {
     .container {
         padding: 0 15px;
     }
-} 
+
+    /* Performances Responsive */
+    .performances-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .past-performances-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .past-performance {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .booking-options {
+        grid-template-columns: 1fr;
+    }
+}
