@@ -339,20 +339,20 @@ body {
     border-color: var(--primary-green);
 }
 
-.art-icon {
-    width: 80px;
-    height: 80px;
-    background: var(--primary-green);
+.art-image {
+    width: 120px;
+    height: 120px;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    object-fit: cover;
     margin: 0 auto 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid var(--primary-green);
 }
 
-.art-icon i {
-    font-size: 2rem;
-    color: var(--white);
+.art-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .art-card h3 {
@@ -931,5 +931,90 @@ body {
 
     .booking-options {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Teams Page Styles */
+.teams-section {
+    padding: 80px 0;
+    background: var(--white);
+}
+.team-art-group {
+    margin-bottom: 3rem;
+}
+.team-art-group h3 {
+    color: var(--primary-green);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.team-grid {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+.team-card {
+    background: #f8f8f8;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    padding: 2rem 1.5rem 1.5rem 1.5rem;
+    text-align: center;
+    width: 220px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.team-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.team-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 3px solid var(--primary-green);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.team-card h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--black);
+}
+.team-card p {
+    color: var(--gray);
+    font-size: 1rem;
+    margin-bottom: 0;
+}
+@media (max-width: 900px) {
+    .team-grid {
+        gap: 1.2rem;
+    }
+    .team-card {
+        width: 180px;
+        padding: 1.2rem 0.7rem 1rem 0.7rem;
+    }
+}
+@media (max-width: 600px) {
+    .teams-section {
+        padding: 40px 0;
+    }
+    .team-art-group h3 {
+        font-size: 1.3rem;
+    }
+    .team-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .team-card {
+        width: 90vw;
+        max-width: 320px;
+    }
+    .team-image {
+        width: 80px;
+        height: 80px;
     }
 }
