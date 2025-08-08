@@ -1,31 +1,69 @@
 // Mobile Navigation Toggle
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
 
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+    }));
 });
 
-// Close mobile menu when clicking on a link
-document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-    hamburger.classList.remove('active');
-    navMenu.classList.remove('active');
-}));
-
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
+// Smooth Scrolling for Navigation Links
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
     });
 });
+
+// Form Validation
+document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Basic form validation
+            const name = this.querySelector('input[type="text"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const message = this.querySelector('textarea').value;
+            
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // Here you would typically send the form data to your server
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    }
+});
+
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
 
 // Navbar background change on scroll
 window.addEventListener('scroll', () => {
@@ -38,39 +76,6 @@ window.addEventListener('scroll', () => {
         navbar.style.backdropFilter = 'none';
     }
 });
-
-// Form submission handling
-const contactForm = document.querySelector('.contact-form');
-if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        // Get form data
-        const formData = new FormData(this);
-        const name = this.querySelector('input[type="text"]').value;
-        const email = this.querySelector('input[type="email"]').value;
-        const subject = this.querySelector('input[placeholder="Subject"]').value;
-        const message = this.querySelector('textarea').value;
-        
-        // Simple validation
-        if (!name || !email || !message) {
-            alert('Please fill in all required fields.');
-            return;
-        }
-        
-        // Email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            alert('Please enter a valid email address.');
-            return;
-        }
-        
-        // Here you would typically send the data to your server
-        // For now, we'll just show a success message
-        alert('Thank you for your message! We will get back to you soon.');
-        this.reset();
-    });
-}
 
 // Animate elements on scroll
 const observerOptions = {
@@ -104,8 +109,6 @@ window.addEventListener('load', () => {
     document.body.style.opacity = '1';
 });
 
-
-
 // Initialize page
 document.addEventListener('DOMContentLoaded', () => {
     // Add fade-in effect to body
@@ -116,4 +119,59 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         document.body.style.opacity = '1';
     }, 100);
+}); 
+
+// Hero Slideshow functionality
+let heroSlideIndex = 0;
+let heroSlideInterval;
+
+function showHeroSlides() {
+    const slides = document.querySelectorAll('.hero-slide');
+    
+    // Hide all slides
+    slides.forEach(slide => slide.classList.remove('active'));
+    
+    // Show current slide
+    if (slides[heroSlideIndex]) {
+        slides[heroSlideIndex].classList.add('active');
+    }
+}
+
+function nextHeroSlide() {
+    const slides = document.querySelectorAll('.hero-slide');
+    heroSlideIndex = (heroSlideIndex + 1) % slides.length;
+    showHeroSlides();
+}
+
+function startHeroSlideshow() {
+    // Clear any existing interval
+    if (heroSlideInterval) {
+        clearInterval(heroSlideInterval);
+    }
+    // Start new interval - each image shows for exactly 5 seconds
+    heroSlideInterval = setInterval(nextHeroSlide, 5000);
+}
+
+// Initialize hero slideshow if slides exist
+document.addEventListener('DOMContentLoaded', function() {
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    if (heroSlides.length > 0) {
+        showHeroSlides();
+        startHeroSlideshow();
+    }
+});
+
+// Pause hero slideshow on hover
+document.addEventListener('DOMContentLoaded', function() {
+    const heroSlideshow = document.querySelector('.hero-slideshow');
+    if (heroSlideshow) {
+        heroSlideshow.addEventListener('mouseenter', () => {
+            if (heroSlideInterval) {
+                clearInterval(heroSlideInterval);
+            }
+        });
+        heroSlideshow.addEventListener('mouseleave', () => {
+            startHeroSlideshow();
+        });
+    }
 }); 
